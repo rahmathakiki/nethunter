@@ -26,7 +26,7 @@ jobs:
 
       - name: Build kernel
         run: |
-          MAKE="make ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- KSU_VERSION_OVERRIDE=33294 KSU_VERSION_TAG_OVERRIDE=v3.4.0-legacy"
+          MAKE="make ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- KSU_LOCAL_VERSION=4666"
           $MAKE vendor/SE_defconfig
           $MAKE -k -j$(nproc) Image.gz
           test -f arch/arm64/boot/Image.gz

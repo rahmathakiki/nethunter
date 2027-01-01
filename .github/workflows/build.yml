@@ -18,7 +18,6 @@ jobs:
         run: |
           test -f arch/arm64/configs/vendor/SE_defconfig
           test -f dtb/bengal.dtb
-          echo "CONFIG lines: $(grep -c '^CONFIG_' arch/arm64/configs/vendor/SE_defconfig)"
 
       - name: Install toolchain
         run: |
@@ -31,6 +30,8 @@ jobs:
           $MAKE vendor/SE_defconfig
           $MAKE -j$(nproc) Image.gz
           test -f arch/arm64/boot/Image.gz
+          echo "=== KSU/KPROBES in .config ==="
+          grep -E "^CONFIG_KSU|KPROBE" .config || true
 
       - name: Package nethunter-kernel.zip
         run: |
@@ -41,9 +42,13 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/out"
           cd "$AK"
           zip -r9 "$GITHUB_WORKSPACE/out/nethunter-kernel.zip" . -x '*.git*'
-          unzip -l "$GITHUB_WORKSPACE/out/nethunter-kernel.zip"
 
       - uses: actions/upload-artifact@v4
         with:
           name: nethunter-kernel
           path: out/nethunter-kernel.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kernel-config
+          path: .config

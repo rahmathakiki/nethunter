@@ -14,9 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Validate defconfig
+      - name: Validate defconfig and dtb
         run: |
           test -f arch/arm64/configs/vendor/SE_defconfig
+          test -f dtb/bengal.dtb
           echo "CONFIG lines: $(grep -c '^CONFIG_' arch/arm64/configs/vendor/SE_defconfig)"
 
       - name: Install toolchain
@@ -35,12 +36,8 @@ jobs:
         run: |
           AK="$GITHUB_WORKSPACE/scripts/packaging/AnyKernel3"
           test -f "$AK/anykernel.sh"
-          DTBS=$(find arch/arm64/boot/dts -name '*.dtb' | sort)
-          if [ -n "$DTBS" ]; then
-            cat arch/arm64/boot/Image.gz $DTBS > "$AK/Image.gz-dtb"
-          else
-            cp arch/arm64/boot/Image.gz "$AK/Image.gz"
-          fi
+          rm -f "$AK/Image.gz" "$AK/Image.gz-dtb"
+          cat arch/arm64/boot/Image.gz "$GITHUB_WORKSPACE/dtb/bengal.dtb" > "$AK/Image.gz-dtb"
           mkdir -p "$GITHUB_WORKSPACE/out"
           cd "$AK"
           zip -r9 "$GITHUB_WORKSPACE/out/nethunter-kernel.zip" . -x '*.git*'

@@ -1,9 +1,11 @@
-name: Validate and build SE_defconfig
+name: Build SE_defconfig
 
 on:
   workflow_dispatch:
-  push:
-    branches: [nethunter-stable]
+
+concurrency:
+  group: build-se-defconfig
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -12,21 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
       - name: Validate defconfig
         run: |
-          python3 - <<'PY'
-          import os, sys
-          p = "arch/arm64/configs/vendor/SE_defconfig"
-          if not os.path.isfile(p):
-              sys.exit(f"missing: {p}")
-          with open(p, encoding="utf-8", errors="replace") as f:
-              opts = [l for l in f if l.startswith("CONFIG_") and "=" in l]
-          print(f"{p}: {len(opts)} options set")
-          PY
+          test -f arch/arm64/configs/vendor/SE_defconfig
+          echo "CONFIG lines: $(grep -c '^CONFIG_' arch/arm64/configs/vendor/SE_defconfig)"
 
       - name: Install toolchain
         run: |
@@ -35,8 +26,9 @@ jobs:
 
       - name: Build kernel
         run: |
-          make ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- vendor/SE_defconfig
-          make ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- -j$(nproc) Image.gz
+          MAKE="make ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu-"
+          $MAKE vendor/SE_defconfig
+          $MAKE -j$(nproc) Image.gz
 
       - uses: actions/upload-artifact@v4
         with:

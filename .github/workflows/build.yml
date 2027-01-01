@@ -40,6 +40,7 @@ jobs:
           rm -f "$AK/Image.gz" "$AK/Image.gz-dtb"
           cat arch/arm64/boot/Image.gz "$GITHUB_WORKSPACE/dtb/bengal.dtb" > "$AK/Image.gz-dtb"
           mkdir -p "$GITHUB_WORKSPACE/out"
+          cp "$GITHUB_WORKSPACE/.config" "$GITHUB_WORKSPACE/out/kernel.config"
           cd "$AK"
           zip -r9 "$GITHUB_WORKSPACE/out/nethunter-kernel.zip" . -x '*.git*'
 
@@ -51,4 +52,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: kernel-config
-          path: .config
+          path: out/kernel.config

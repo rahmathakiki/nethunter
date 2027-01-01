@@ -33,6 +33,11 @@ jobs:
           echo "=== KSU/KPROBES in .config ==="
           grep -E "^CONFIG_KSU|KPROBE" .config || true
 
+      - name: Check KSU in image
+        run: |
+          echo "ksu strings: $(zcat arch/arm64/boot/Image.gz | strings | grep -ci kernelsu)"
+          echo "ksu reboot hook: $(grep -c ksu_handle_sys_reboot kernel/reboot.c)"
+
       - name: Package nethunter-kernel.zip
         run: |
           AK="$GITHUB_WORKSPACE/scripts/packaging/AnyKernel3"

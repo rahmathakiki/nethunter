@@ -16,3 +16,6 @@ obj-$(CONFIG_QCOM_MDSS_DP_PLL) += dp_pll_7nm.o \
 	dp_pll_10nm.o \
 	dp_pll_10nm_util.o \
 	dp_pll_14nm.o \
+
+# trace headers dicari relatif ke folder sumber
+ccflags-y += -I$(src)

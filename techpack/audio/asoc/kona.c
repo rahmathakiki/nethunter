@@ -27,8 +27,8 @@
 #include <dsp/q6core.h>
 #include "device_event.h"
 #include "msm-pcm-routing-v2.h"
-#include "asoc/msm-cdc-pinctrl.h"
-#include "asoc/wcd-mbhc-v2.h"
+#include "../include/asoc/msm-cdc-pinctrl.h"
+#include "../include/asoc/wcd-mbhc-v2.h"
 #include "codecs/wcd938x/wcd938x-mbhc.h"
 #include "codecs/wsa881x.h"
 #include "codecs/wsa883x/wsa883x.h"

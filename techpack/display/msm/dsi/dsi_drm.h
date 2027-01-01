@@ -11,7 +11,7 @@
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
 
-#include "msm_drv.h"
+#include "../msm_drv.h"
 
 #include "dsi_display.h"
 

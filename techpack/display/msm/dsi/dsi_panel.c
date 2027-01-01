@@ -13,7 +13,7 @@
 #include "dsi_panel.h"
 #include "dsi_ctrl_hw.h"
 #include "dsi_parser.h"
-#include "sde_dbg.h"
+#include "../sde_dbg.h"
 
 /**
  * topology is currently defined by a set of following 3 values:

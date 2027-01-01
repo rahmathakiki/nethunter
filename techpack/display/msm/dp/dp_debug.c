@@ -12,7 +12,7 @@
 #include "dp_aux.h"
 #include "dp_debug.h"
 #include "drm_connector.h"
-#include "sde_connector.h"
+#include "../sde/sde_connector.h"
 #include "dp_display.h"
 
 #define DEBUG_NAME "drm_dp"

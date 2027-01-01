@@ -7,7 +7,7 @@
 
 #include <uapi/drm/sde_drm.h>
 
-#include "msm_kms.h"
+#include "../msm_kms.h"
 #include "sde_kms.h"
 #include "sde_wb.h"
 #include "sde_formats.h"

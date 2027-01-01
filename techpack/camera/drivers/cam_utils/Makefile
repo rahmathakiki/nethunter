@@ -8,3 +8,6 @@ ccflags-y += -I$(srctree)/techpack/camera/drivers/cam_smmu/
 obj-$(CONFIG_SPECTRA_CAMERA) += cam_utils.o
 cam_utils-objs += cam_soc_util.o cam_io_util.o cam_packet_util.o
 cam_utils-objs += cam_trace.o cam_common_util.o cam_cx_ipeak.o
+
+# trace headers dicari relatif ke folder sumber
+ccflags-y += -I$(src)

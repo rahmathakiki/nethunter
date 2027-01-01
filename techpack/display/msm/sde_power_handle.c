@@ -20,7 +20,7 @@
 #include <linux/sde_rsc.h>
 
 #include "sde_power_handle.h"
-#include "sde_trace.h"
+#include "sde/sde_trace.h"
 #include "sde_dbg.h"
 
 static const char *data_bus_name[SDE_POWER_HANDLE_DBUS_ID_MAX] = {

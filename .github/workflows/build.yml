@@ -28,7 +28,7 @@ jobs:
         run: |
           MAKE="make ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu-"
           $MAKE vendor/SE_defconfig
-          $MAKE -j$(nproc) Image.gz
+          $MAKE -k -j$(nproc) Image.gz
 
       - uses: actions/upload-artifact@v4
         with:

@@ -7,7 +7,7 @@
 #define _DP_POWER_H_
 
 #include "dp_parser.h"
-#include "sde_power_handle.h"
+#include "../sde_power_handle.h"
 
 /**
  * sruct dp_power - DisplayPort's power related data

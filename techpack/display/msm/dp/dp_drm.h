@@ -11,7 +11,7 @@
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
 
-#include "msm_drv.h"
+#include "../msm_drv.h"
 #include "dp_display.h"
 
 struct dp_bridge {

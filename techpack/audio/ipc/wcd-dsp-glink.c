@@ -16,7 +16,7 @@
 #include <linux/of_device.h>
 #include <linux/vmalloc.h>
 #include <linux/rpmsg.h>
-#include "sound/wcd-dsp-glink.h"
+#include "../include/uapi/sound/wcd-dsp-glink.h"
 
 #define WDSP_GLINK_DRIVER_NAME "wcd-dsp-glink"
 #define WDSP_MAX_WRITE_SIZE (256 * 1024)

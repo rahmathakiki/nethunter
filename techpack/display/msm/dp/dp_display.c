@@ -14,9 +14,9 @@
 #include <linux/soc/qcom/fsa4480-i2c.h>
 #include <linux/usb/usbpd.h>
 
-#include "sde_connector.h"
+#include "../sde/sde_connector.h"
 
-#include "msm_drv.h"
+#include "../msm_drv.h"
 #include "dp_hpd.h"
 #include "dp_parser.h"
 #include "dp_power.h"
@@ -27,9 +27,9 @@
 #include "dp_ctrl.h"
 #include "dp_audio.h"
 #include "dp_display.h"
-#include "sde_hdcp.h"
+#include "../sde_hdcp.h"
 #include "dp_debug.h"
-#include "sde_dbg.h"
+#include "../sde_dbg.h"
 
 #define DP_MST_DEBUG(fmt, ...) DP_DEBUG(fmt, ##__VA_ARGS__)
 

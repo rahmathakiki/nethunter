@@ -30,15 +30,15 @@
 #include <linux/bootmem.h>
 #include <soc/qcom/scm.h>
 
-#include "msm_drv.h"
-#include "msm_mmu.h"
-#include "msm_gem.h"
+#include "../msm_drv.h"
+#include "../msm_mmu.h"
+#include "../msm_gem.h"
 
-#include "dsi_display.h"
-#include "dsi_drm.h"
+#include "../dsi/dsi_display.h"
+#include "../dsi/dsi_drm.h"
 #include "sde_wb.h"
-#include "dp_display.h"
-#include "dp_drm.h"
+#include "../dp/dp_display.h"
+#include "../dp/dp_drm.h"
 
 #include "sde_kms.h"
 #include "sde_core_irq.h"

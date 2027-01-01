@@ -23,7 +23,7 @@
 #include <linux/seq_file.h>
 #include <linux/sde_rsc.h>
 
-#include "msm_drv.h"
+#include "../msm_drv.h"
 #include "sde_kms.h"
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
@@ -33,7 +33,7 @@
 #include "sde_hw_ctl.h"
 #include "sde_formats.h"
 #include "sde_encoder_phys.h"
-#include "sde_power_handle.h"
+#include "../sde_power_handle.h"
 #include "sde_hw_dsc.h"
 #include "sde_crtc.h"
 #include "sde_trace.h"

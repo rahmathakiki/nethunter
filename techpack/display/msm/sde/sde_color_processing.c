@@ -16,7 +16,7 @@
 #include "sde_ad4.h"
 #include "sde_hw_interrupts.h"
 #include "sde_core_irq.h"
-#include "dsi_panel.h"
+#include "../dsi/dsi_panel.h"
 #include "sde_hw_color_proc_common_v4.h"
 
 struct sde_cp_node {

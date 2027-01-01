@@ -1,10 +1,10 @@
-name: Build SE_defconfig
+
 
 on:
   workflow_dispatch:
 
 concurrency:
-  group: build-se-defconfig
+  group: build-nh-defconfig
   cancel-in-progress: true
 
 jobs:
@@ -13,11 +13,14 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Validate defconfig and dtb
         run: |
-          test -f arch/arm64/configs/vendor/SE_defconfig
+          test -f arch/arm64/configs/vendor/nh_defconfig
           test -f dtb/bengal.dtb
+          test -f drivers/BakaSU/kernel/Kbuild
 
       - name: Install toolchain
         run: |
@@ -26,17 +29,10 @@ jobs:
 
       - name: Build kernel
         run: |
-          MAKE="make ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- KSU_LOCAL_VERSION=4666"
-          $MAKE vendor/SE_defconfig
+          MAKE="make ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu-"
+          $MAKE vendor/nh_defconfig
           $MAKE -k -j$(nproc) Image.gz
           test -f arch/arm64/boot/Image.gz
-          echo "=== KSU/KPROBES in .config ==="
-          grep -E "^CONFIG_KSU|KPROBE" .config || true
-
-      - name: Check KSU in image
-        run: |
-          echo "ksu strings: $(zcat arch/arm64/boot/Image.gz | strings | grep -ci kernelsu)"
-          echo "ksu reboot hook: $(grep -c ksu_handle_sys_reboot kernel/reboot.c)"
 
       - name: Package nethunter-kernel.zip
         run: |
@@ -45,16 +41,11 @@ jobs:
           rm -f "$AK/Image.gz" "$AK/Image.gz-dtb"
           cat arch/arm64/boot/Image.gz "$GITHUB_WORKSPACE/dtb/bengal.dtb" > "$AK/Image.gz-dtb"
           mkdir -p "$GITHUB_WORKSPACE/out"
-          cp "$GITHUB_WORKSPACE/.config" "$GITHUB_WORKSPACE/out/kernel.config"
           cd "$AK"
           zip -r9 "$GITHUB_WORKSPACE/out/nethunter-kernel.zip" . -x '*.git*'
+          unzip -l "$GITHUB_WORKSPACE/out/nethunter-kernel.zip"
 
       - uses: actions/upload-artifact@v4
         with:
           name: nethunter-kernel
           path: out/nethunter-kernel.zip
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: kernel-config
-          path: out/kernel.config

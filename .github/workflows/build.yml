@@ -28,7 +28,7 @@ jobs:
         run: |
           MAKE="make ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu-"
           $MAKE vendor/SE_defconfig
-          $MAKE -j$(nproc) Image.gz
+          $MAKE -k -j$(nproc) Image.gz
           test -f arch/arm64/boot/Image.gz
           echo "=== KSU/KPROBES in .config ==="
           grep -E "^CONFIG_KSU|KPROBE" .config || true

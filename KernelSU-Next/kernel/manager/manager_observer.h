@@ -1,7 +1,7 @@
 #ifndef __KSU_H_MANAGER_OBSERVER
 #define __KSU_H_MANAGER_OBSERVER
 
-#ifdef CONFIG_KSU_DISABLE_MANAGER
+#if 1 /* pkg_observer dikeluarkan dari build */
 static inline int ksu_observer_init(void)
 {
     return 0;

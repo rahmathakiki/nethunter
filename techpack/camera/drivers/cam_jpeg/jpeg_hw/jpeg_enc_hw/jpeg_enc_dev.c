@@ -11,13 +11,13 @@
 
 #include "jpeg_enc_core.h"
 #include "jpeg_enc_soc.h"
-#include "cam_hw.h"
-#include "cam_hw_intf.h"
-#include "cam_io_util.h"
-#include "cam_jpeg_hw_intf.h"
-#include "cam_jpeg_hw_mgr_intf.h"
-#include "cam_cpas_api.h"
-#include "cam_debug_util.h"
+#include "../../../cam_core/cam_hw.h"
+#include "../../../cam_core/cam_hw_intf.h"
+#include "../../../cam_utils/cam_io_util.h"
+#include "../include/cam_jpeg_hw_intf.h"
+#include "../include/cam_jpeg_hw_mgr_intf.h"
+#include "../../../cam_cpas/include/cam_cpas_api.h"
+#include "../../../cam_utils/cam_debug_util.h"
 #include "cam_jpeg_enc_hw_info_ver_4_2_0.h"
 
 static int cam_jpeg_enc_register_cpas(struct cam_hw_soc_info *soc_info,

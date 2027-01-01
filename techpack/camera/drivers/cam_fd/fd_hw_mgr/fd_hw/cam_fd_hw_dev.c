@@ -10,7 +10,7 @@
 #include <linux/module.h>
 #include <linux/kernel.h>
 
-#include "cam_subdev.h"
+#include "../../../cam_req_mgr/cam_subdev.h"
 #include "cam_fd_hw_intf.h"
 #include "cam_fd_hw_core.h"
 #include "cam_fd_hw_soc.h"

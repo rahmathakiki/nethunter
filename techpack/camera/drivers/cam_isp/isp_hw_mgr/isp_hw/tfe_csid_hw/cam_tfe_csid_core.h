@@ -6,8 +6,8 @@
 #ifndef _CAM_TFE_CSID_HW_H_
 #define _CAM_TFE_CSID_HW_H_
 
-#include "cam_hw.h"
-#include "cam_tfe_csid_hw_intf.h"
+#include "../../../../cam_core/cam_hw.h"
+#include "../include/cam_tfe_csid_hw_intf.h"
 #include "cam_tfe_csid_soc.h"
 
 #define CAM_TFE_CSID_CID_MAX                          4

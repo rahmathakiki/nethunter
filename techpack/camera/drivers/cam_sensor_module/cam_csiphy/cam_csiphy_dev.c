@@ -4,7 +4,7 @@
  */
 
 #include "cam_csiphy_dev.h"
-#include "cam_req_mgr_dev.h"
+#include "../../cam_req_mgr/cam_req_mgr_dev.h"
 #include "cam_csiphy_soc.h"
 #include "cam_csiphy_core.h"
 #include <media/cam_sensor.h>

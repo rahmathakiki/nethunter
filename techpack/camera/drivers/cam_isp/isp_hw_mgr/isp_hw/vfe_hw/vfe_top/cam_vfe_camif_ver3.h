@@ -6,8 +6,8 @@
 #ifndef _CAM_VFE_CAMIF_VER3_H_
 #define _CAM_VFE_CAMIF_VER3_H_
 
-#include "cam_isp_hw.h"
-#include "cam_vfe_top.h"
+#include "../../include/cam_isp_hw.h"
+#include "include/cam_vfe_top.h"
 
 struct cam_vfe_camif_ver3_pp_clc_reg {
 	uint32_t     hw_version;

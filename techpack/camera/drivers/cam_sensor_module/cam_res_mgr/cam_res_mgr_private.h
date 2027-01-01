@@ -8,7 +8,7 @@
 
 #include <linux/list.h>
 #include <linux/leds.h>
-#include "cam_soc_util.h"
+#include "../../cam_utils/cam_soc_util.h"
 
 #define MAX_SHARED_GPIO_SIZE 16
 

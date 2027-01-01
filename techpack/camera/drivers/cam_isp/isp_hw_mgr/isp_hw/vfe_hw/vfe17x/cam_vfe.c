@@ -10,9 +10,9 @@
 #include "cam_vfe480.h"
 #include "cam_vfe_lite17x.h"
 #include "cam_vfe_lite48x.h"
-#include "cam_vfe_hw_intf.h"
-#include "cam_vfe_core.h"
-#include "cam_vfe_dev.h"
+#include "../../include/cam_vfe_hw_intf.h"
+#include "../cam_vfe_core.h"
+#include "../cam_vfe_dev.h"
 
 static const struct of_device_id cam_vfe_dt_match[] = {
 	{

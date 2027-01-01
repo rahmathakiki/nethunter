@@ -6,7 +6,7 @@
 #ifndef _CAM_IFE_CSID_DEV_H_
 #define _CAM_IFE_CSID_DEV_H_
 
-#include "cam_debug_util.h"
-#include "cam_custom_hw_mgr_intf.h"
+#include "../../../cam_utils/cam_debug_util.h"
+#include "../include/cam_custom_hw_mgr_intf.h"
 
 #endif /*_CAM_IFE_CSID_DEV_H_ */

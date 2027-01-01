@@ -13,7 +13,7 @@
 #include "cam_cdm_intf_api.h"
 #include "cam_cdm.h"
 #include "cam_cdm_virtual.h"
-#include "cam_soc_util.h"
+#include "../cam_utils/cam_soc_util.h"
 #include "cam_cdm_soc.h"
 #include "cam_cdm_core_common.h"
 

@@ -9,14 +9,14 @@
 #include <linux/timer.h>
 #include <linux/ratelimit.h>
 #include <media/cam_tfe.h>
-#include "cam_cdm_util.h"
-#include "cam_tasklet_util.h"
-#include "cam_isp_hw_mgr_intf.h"
+#include "../../../../cam_cdm/cam_cdm_util.h"
+#include "../../hw_utils/include/cam_tasklet_util.h"
+#include "../../include/cam_isp_hw_mgr_intf.h"
 #include "cam_tfe_soc.h"
 #include "cam_tfe_core.h"
 #include "cam_tfe_bus.h"
-#include "cam_debug_util.h"
-#include "cam_cpas_api.h"
+#include "../../../../cam_utils/cam_debug_util.h"
+#include "../../../../cam_cpas/include/cam_cpas_api.h"
 #include <dt-bindings/msm/msm-camera.h>
 
 static const char drv_name[] = "tfe";
@@ -1982,7 +1982,8 @@ static int cam_tfe_camif_resource_start(
 	CAM_DBG(CAM_ISP, "hw id:%d RUP val:%d", camif_res->hw_intf->hw_idx,
 		rsrc_data->reg_data->reg_update_cmd_data);
 
-	/* Disable sof irq debug flag */
+	/* 
+Disable sof irq debug flag */
 	rsrc_data->enable_sof_irq_debug = false;
 	rsrc_data->irq_debug_cnt = 0;
 

@@ -6,7 +6,7 @@
 #include <linux/of.h>
 #include <linux/of_gpio.h>
 #include "cam_flash_soc.h"
-#include "cam_res_mgr_api.h"
+#include "../cam_res_mgr/cam_res_mgr_api.h"
 
 static int32_t cam_get_source_node_info(
 	struct device_node *of_node,

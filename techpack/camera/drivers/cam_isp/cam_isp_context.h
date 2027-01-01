@@ -12,8 +12,8 @@
 #include <media/cam_defs.h>
 #include <media/cam_tfe.h>
 
-#include "cam_context.h"
-#include "cam_isp_hw_mgr_intf.h"
+#include "../cam_core/cam_context.h"
+#include "isp_hw_mgr/include/cam_isp_hw_mgr_intf.h"
 
 /*
  * Maximum hw resource - This number is based on the maximum

@@ -11,7 +11,7 @@
 #include <linux/of.h>
 #include <linux/platform_device.h>
 
-#include "cam_jpeg_hw_intf.h"
+#include "../include/cam_jpeg_hw_intf.h"
 
 struct cam_jpeg_dma_device_hw_info {
 	uint32_t reserved;

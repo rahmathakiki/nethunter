@@ -22,8 +22,8 @@
 #include "cam_req_mgr_core.h"
 #include "cam_subdev.h"
 #include "cam_mem_mgr.h"
-#include "cam_debug_util.h"
-#include "cam_common_util.h"
+#include "../cam_utils/cam_debug_util.h"
+#include "../cam_utils/cam_common_util.h"
 
 #define CAM_REQ_MGR_EVENT_MAX 60
 

@@ -7,7 +7,7 @@
 #define _CAM_CPAS_SOC_H_
 
 #include <linux/msm_kgsl.h>
-#include "cam_soc_util.h"
+#include "../cam_utils/cam_soc_util.h"
 #include "cam_cpas_hw.h"
 
 #define CAM_REGULATOR_LEVEL_MAX 16

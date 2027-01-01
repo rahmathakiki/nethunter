@@ -7,10 +7,10 @@
 #define _CAM_VFE_CORE_H_
 
 #include <linux/spinlock.h>
-#include "cam_hw_intf.h"
-#include "cam_vfe_top.h"
-#include "cam_vfe_bus.h"
-#include "cam_vfe_hw_intf.h"
+#include "../../../../cam_core/cam_hw_intf.h"
+#include "vfe_top/include/cam_vfe_top.h"
+#include "vfe_bus/include/cam_vfe_bus.h"
+#include "../include/cam_vfe_hw_intf.h"
 
 struct cam_vfe_hw_info {
 	struct cam_irq_controller_reg_info *irq_reg_info;

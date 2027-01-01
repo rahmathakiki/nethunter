@@ -6,7 +6,7 @@
 #ifndef CAM_OPE_SOC_H
 #define CAM_OPE_SOC_H
 
-#include "cam_soc_util.h"
+#include "../../../cam_utils/cam_soc_util.h"
 
 /**
  * struct ope_dev_soc

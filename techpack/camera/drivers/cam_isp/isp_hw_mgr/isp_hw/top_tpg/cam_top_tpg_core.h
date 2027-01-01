@@ -6,8 +6,8 @@
 #ifndef _CAM_TOP_TPG_HW_H_
 #define _CAM_TOP_TPG_HW_H_
 
-#include "cam_hw.h"
-#include "cam_top_tpg_hw_intf.h"
+#include "../../../../cam_core/cam_hw.h"
+#include "../include/cam_top_tpg_hw_intf.h"
 #include "cam_top_tpg_soc.h"
 
 enum cam_top_tpg_encode_format {

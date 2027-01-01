@@ -9,11 +9,11 @@
 
 #include <soc/qcom/scm.h>
 
-#include "cam_cpas_hw_intf.h"
-#include "cam_cpas_hw.h"
+#include "../cam_cpas_hw_intf.h"
+#include "../cam_cpas_hw.h"
 #include "cam_cpastop_hw.h"
-#include "cam_io_util.h"
-#include "cam_cpas_soc.h"
+#include "../../cam_utils/cam_io_util.h"
+#include "../cam_cpas_soc.h"
 #include "cpastop100.h"
 #include "cpastop_v150_100.h"
 #include "cpastop_v170_110.h"
@@ -24,7 +24,7 @@
 #include "cpastop_v480_100.h"
 #include "cpastop_v540_100.h"
 #include "cpastop_v520_100.h"
-#include "cam_req_mgr_workq.h"
+#include "../../cam_req_mgr/cam_req_mgr_workq.h"
 
 struct cam_camnoc_info *camnoc_info;
 

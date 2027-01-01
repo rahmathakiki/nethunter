@@ -11,7 +11,7 @@
 #include <cam_req_mgr_util.h>
 
 #include "cam_ois_soc.h"
-#include "cam_debug_util.h"
+#include "../../cam_utils/cam_debug_util.h"
 
 /**
  * @e_ctrl: ctrl structure

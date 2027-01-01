@@ -21,8 +21,8 @@
 #include <cam_mem_mgr.h>
 #include <cam_subdev.h>
 #include <media/cam_sensor.h>
-#include "cam_soc_util.h"
-#include "cam_context.h"
+#include "../../cam_utils/cam_soc_util.h"
+#include "../../cam_core/cam_context.h"
 
 #define DEFINE_MSM_MUTEX(mutexname) \
 	static struct mutex mutexname = __MUTEX_INITIALIZER(mutexname)

@@ -1,0 +1,44 @@
+name: Validate and build SE_defconfig
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [nethunter-stable]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate defconfig
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          p = "arch/arm64/configs/vendor/SE_defconfig"
+          if not os.path.isfile(p):
+              sys.exit(f"missing: {p}")
+          with open(p, encoding="utf-8", errors="replace") as f:
+              opts = [l for l in f if l.startswith("CONFIG_") and "=" in l]
+          print(f"{p}: {len(opts)} options set")
+          PY
+
+      - name: Install cross toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-aarch64-linux-gnu bc bison flex libssl-dev
+
+      - name: Build kernel
+        run: |
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- vendor/SE_defconfig
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j$(nproc) Image.gz
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Image-gz
+          path: arch/arm64/boot/Image.gz

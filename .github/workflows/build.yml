@@ -31,29 +31,22 @@ jobs:
           $MAKE -j$(nproc) Image.gz
           test -f arch/arm64/boot/Image.gz
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Image-gz
-          path: arch/arm64/boot/Image.gz
-
-      - name: Package AnyKernel3 zip
+      - name: Package nethunter-kernel.zip
         run: |
           AK="$GITHUB_WORKSPACE/scripts/packaging/AnyKernel3"
           test -f "$AK/anykernel.sh"
-          DTBS=$(find arch/arm64/boot/dts -name '*.dtb' 2>/dev/null | sort)
+          DTBS=$(find arch/arm64/boot/dts -name '*.dtb' | sort)
           if [ -n "$DTBS" ]; then
             cat arch/arm64/boot/Image.gz $DTBS > "$AK/Image.gz-dtb"
-            echo "Image.gz-dtb dibuat dengan $(echo "$DTBS" | wc -l) dtb"
           else
             cp arch/arm64/boot/Image.gz "$AK/Image.gz"
-            echo "tidak ada dtb, pakai Image.gz"
           fi
           mkdir -p "$GITHUB_WORKSPACE/out"
           cd "$AK"
-          zip -r9 "$GITHUB_WORKSPACE/out/NetHunter-SE-${GITHUB_SHA::7}.zip" . -x '*.git*'
-          unzip -l "$GITHUB_WORKSPACE/out/"*.zip
+          zip -r9 "$GITHUB_WORKSPACE/out/nethunter-kernel.zip" . -x '*.git*'
+          unzip -l "$GITHUB_WORKSPACE/out/nethunter-kernel.zip"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: AnyKernel-zip
-          path: out/*.zip
+          name: nethunter-kernel
+          path: out/nethunter-kernel.zip

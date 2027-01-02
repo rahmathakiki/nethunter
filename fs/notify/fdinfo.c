@@ -20,6 +20,12 @@
 #include "inotify/inotify.h"
 #include "fsnotify.h"
 
+/* SUSFS: helper dari kernel yang lebih baru; sama dengan mask di atas */
+static inline u32 inotify_mark_user_mask(struct fsnotify_mark *mark)
+{
+	return mark->mask & IN_ALL_EVENTS;
+}
+
 #if defined(CONFIG_PROC_FS)
 
 #if defined(CONFIG_INOTIFY_USER) || defined(CONFIG_FANOTIFY)

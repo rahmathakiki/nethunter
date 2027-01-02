@@ -1,20 +1,25 @@
-#/bin/bash
-set -e
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
 
-[ ! -e "scripts/packaging/pack.sh" ] && git submodule init && git submodule update
-[ ! -e "toolchain" ] && echo "Make toolchain avaliable at $(pwd)/toolchain" && exit
+export ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu-
+OUT="$PWD/out"
+AK="scripts/packaging/AnyKernel3"
 
-# Patch for 4.14
-sed -i 's/#ifdef CONFIG_KPROBES/#if 0/g' KernelSU/kernel/ksu.c
+test -f arch/arm64/configs/vendor/nh_defconfig || { echo "nh_defconfig tidak ada"; exit 1; }
+test -f dtb/bengal.dtb || { echo "dtb/bengal.dtb tidak ada"; exit 1; }
+test -f drivers/BakaSU/kernel/Kbuild || { echo "submodule BakaSU kosong"; exit 1; }
+test -f "$AK/anykernel.sh" || { echo "AnyKernel3 tidak ada"; exit 1; }
 
-export KBUILD_BUILD_USER=shadow
-export KBUILD_BUILD_HOST=elite
+make vendor/nh_defconfig
+mkdir -p "$OUT"
+cp .config "$OUT/kernel.config"
+echo "defconfig header: $(sed -n 3p .config)"
 
-PATH=$PWD/toolchain/bin:$PATH
+make -k -j"$(nproc)" Image.gz
+test -f arch/arm64/boot/Image.gz
 
-rm -rf out
-make O=out CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 -j$(nproc) vendor/nh_defconfig #chime_defconfig
-make O=out CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 -j$(nproc) 2>&1 menuconfig
-toilet -f future --filter border:metal BUILD START | lolcat
-make O=out CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 -j$(nproc) 2>&1 | tee ./out/build.log
-toilet -f future --filter border:metal BUILD END | lolcat
+cat arch/arm64/boot/Image.gz dtb/bengal.dtb > "$AK/Image.gz-dtb"
+(cd "$AK" && zip -r9 "$OUT/nethunter-kernel.zip" . -x '*.git*')
+rm -f "$AK/Image.gz-dtb"
+unzip -l "$OUT/nethunter-kernel.zip"

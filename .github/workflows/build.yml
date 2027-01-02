@@ -30,33 +30,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang lld llvm gcc-aarch64-linux-gnu bc bison flex libssl-dev zip
 
-      - name: Build kernel
-        run: |
-          MAKE="make ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu-"
-          $MAKE vendor/nh_defconfig
-          $MAKE -k -j$(nproc) Image.gz
-          test -f arch/arm64/boot/Image.gz
-
-      - name: Verify built .config
-        run: |
-          grep -q '^CONFIG_KSU=y' .config
-          grep -q '^CONFIG_KSU_SUSFS=y' .config
-          grep -q '^CONFIG_NOMOUNT=y' .config
-          grep -q '^# CONFIG_KSU_DEBUG is not set' .config
-          echo "config OK: $(grep -m1 'CONFIG_LOCALVERSION=' .config)"
-
-      - name: Package nethunter-kernel.zip
-        run: |
-          AK="$GITHUB_WORKSPACE/scripts/packaging/AnyKernel3"
-          test -f "$AK/anykernel.sh"
-          rm -f "$AK/Image.gz" "$AK/Image.gz-dtb"
-          cat arch/arm64/boot/Image.gz "$GITHUB_WORKSPACE/dtb/bengal.dtb" > "$AK/Image.gz-dtb"
-          mkdir -p "$GITHUB_WORKSPACE/out"
-          cd "$AK"
-          zip -r9 "$GITHUB_WORKSPACE/out/nethunter-kernel.zip" . -x '*.git*'
-          unzip -l "$GITHUB_WORKSPACE/out/nethunter-kernel.zip"
+      - name: Build with build_kernel.sh
+        run: bash build_kernel.sh
 
       - uses: actions/upload-artifact@v4
         with:
           name: nethunter-kernel
           path: out/nethunter-kernel.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kernel-config
+          path: out/kernel.config

@@ -16,6 +16,9 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Unshallow BakaSU (for version code)
+        run: git -C drivers/BakaSU fetch --unshallow || true
+
       - name: Validate defconfig and dtb
         run: |
           test -f arch/arm64/configs/vendor/nh_defconfig

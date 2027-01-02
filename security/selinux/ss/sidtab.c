@@ -151,7 +151,7 @@ static int sidtab_alloc_roots(struct sidtab *s, u32 level)
 	return 0;
 }
 
-static struct sidtab_entry_leaf *sidtab_do_lookup(struct sidtab *s, u32 index,
+struct sidtab_entry_leaf *sidtab_do_lookup(struct sidtab *s, u32 index,
 						  int alloc)
 {
 	union sidtab_entry_inner *entry;

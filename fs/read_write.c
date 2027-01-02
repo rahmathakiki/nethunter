@@ -25,9 +25,6 @@
 #include <linux/uaccess.h>
 #include <asm/unistd.h>
 
-#ifdef CONFIG_KSU
-#include <ksu_hook.h>
-#endif
 
 const struct file_operations generic_ro_fops = {
 	.llseek		= generic_file_llseek,

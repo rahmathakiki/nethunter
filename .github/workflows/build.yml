@@ -37,6 +37,14 @@ jobs:
           $MAKE -k -j$(nproc) Image.gz
           test -f arch/arm64/boot/Image.gz
 
+      - name: Verify built .config
+        run: |
+          grep -q '^CONFIG_KSU=y' .config
+          grep -q '^CONFIG_KSU_SUSFS=y' .config
+          grep -q '^CONFIG_NOMOUNT=y' .config
+          grep -q '^# CONFIG_KSU_DEBUG is not set' .config
+          echo "config OK: $(grep -m1 'CONFIG_LOCALVERSION=' .config)"
+
       - name: Package nethunter-kernel.zip
         run: |
           AK="$GITHUB_WORKSPACE/scripts/packaging/AnyKernel3"

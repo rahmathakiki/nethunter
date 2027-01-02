@@ -164,7 +164,7 @@ static void avc_dump_av(struct audit_buffer *ab, u16 tclass, u32 av)
 
 	audit_log_format(ab, " }");
 }
-#if defined(CONFIG_KSU_SUSFS) || defined(CONFIG_KSU_MANUAL_HOOK)
+#ifdef CONFIG_KSU_SUSFS
 extern u32 susfs_ksu_sid;
 extern u32 susfs_priv_app_sid;
 extern struct static_key_false susfs_is_avc_log_spoofing_enabled;
@@ -195,7 +195,7 @@ static void avc_dump_query(struct audit_buffer *ab, struct selinux_state *state,
 	rc = security_sid_to_context(state, tsid, &scontext, &scontext_len);
 
 
-#if defined(CONFIG_KSU_SUSFS) || defined(CONFIG_KSU_MANUAL_HOOK)
+#ifdef CONFIG_KSU_SUSFS
 	if (static_branch_likely(&susfs_is_avc_log_spoofing_enabled)) {
 		if (unlikely(tsid == susfs_ksu_sid)) {
 			if (rc)
@@ -216,7 +216,7 @@ static void avc_dump_query(struct audit_buffer *ab, struct selinux_state *state,
 		kfree(scontext);
 	}
 
-#if defined(CONFIG_KSU_SUSFS) || defined(CONFIG_KSU_MANUAL_HOOK)
+#ifdef CONFIG_KSU_SUSFS
 bypass_orig_flow:
 #endif
 	BUG_ON(!tclass || tclass >= ARRAY_SIZE(secclass_map));

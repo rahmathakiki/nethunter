@@ -30,26 +30,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang lld llvm gcc-aarch64-linux-gnu bc bison flex libssl-dev zip
 
-      - name: Patch BakaSU for SUSFS (manual mode)
-        run: |
-          python3 - <<'PY'
-          import re, glob
-          k = "drivers/BakaSU/kernel/Kconfig"
-          s = open(k, encoding="utf-8", errors="replace").read()
-          s = re.sub(r"depends on KSU_SUSFS$", "depends on KSU_SUSFS || KSU_MANUAL_HOOK", s, flags=re.M)
-          open(k, "w", encoding="utf-8").write(s)
-          pat1 = re.compile(r"#\s*ifdef\s+CONFIG_KSU_SUSFS\b")
-          pat2 = re.compile(r"#\s*elif\s+defined\(CONFIG_KSU_SUSFS\)")
-          n = 0
-          for f in glob.glob("drivers/BakaSU/kernel/**/*.[ch]", recursive=True):
-              t = open(f, encoding="utf-8", errors="replace").read()
-              t2 = pat1.sub("#if defined(CONFIG_KSU_SUSFS) || defined(CONFIG_KSU_MANUAL_HOOK)", t)
-              t2 = pat2.sub("#elif defined(CONFIG_KSU_SUSFS) || defined(CONFIG_KSU_MANUAL_HOOK)", t2)
-              if t2 != t:
-                  open(f, "w", encoding="utf-8").write(t2); n += 1
-          print("BakaSU files patched:", n)
-          PY
-
       - name: Build kernel
         run: |
           MAKE="make ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu-"

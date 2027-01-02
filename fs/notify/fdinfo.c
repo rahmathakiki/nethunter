@@ -13,14 +13,14 @@
 #include <linux/seq_file.h>
 #include <linux/proc_fs.h>
 #include <linux/exportfs.h>
-#if defined(CONFIG_KSU_SUSFS) || defined(CONFIG_KSU_MANUAL_HOOK)
+#ifdef CONFIG_KSU_SUSFS
 #include <linux/susfs_def.h>
-#endif // #if defined(CONFIG_KSU_SUSFS) || defined(CONFIG_KSU_MANUAL_HOOK)
+#endif // #ifdef CONFIG_KSU_SUSFS
 
 #include "inotify/inotify.h"
 #include "fsnotify.h"
 
-/* SUSFS: helper dari kernel yang lebih baru; sama dengan mask di atas */
+/* SUSFS: helper dari kernel yang lebih baru */
 static inline u32 inotify_mark_user_mask(struct fsnotify_mark *mark)
 {
 	return mark->mask & IN_ALL_EVENTS;
